@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción - Compañía Mundial</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px; /* espacio entre logo y título */
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 250px; /* ancho recomendado */
+      height: 80px; /* alto recomendado */
+      object-fit: contain; /* asegura que no se deforme */
+    }
+
+    .container {
+      background: #ffffffdd;
+      padding: 30px 40px;
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4facfe;
+      box-shadow: 0 0 5px rgba(79, 172, 254, 0.6);
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .checkbox-group label {
+      font-weight: normal;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      border-radius: 12px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #00c6ff;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="logo.png" alt="Logo Compañía" class="logo">
+      <h1>Inscripción de Trabajo</h1>
+    </div>
+
+    <form id="formulario">
+
+      <!-- Nombre -->
+      <div class="form-group">
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required>
+        <div class="error" id="error-nombre"></div>
+      </div>
+
+      <!-- Apellido -->
+      <div class="form-group">
+        <label>Apellido:</label>
+        <input type="text" id="apellido" required>
+        <div class="error" id="error-apellido"></div>
+      </div>
+
+      <!-- Correo -->
+      <div class="form-group">
+        <label>Correo electrónico:</label>
+        <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+        <div class="error" id="error-correo"></div>
+      </div>
+
+      <!-- País -->
+      <div class="form-group">
+        <label>País:</label>
+        <select id="pais" required></select>
+        <div class="error" id="error-pais"></div>
+      </div>
+
+      <!-- Género -->
+      <div class="form-group">
+        <label>Género:</label>
+        <div class="radio-group">
+          <label><input type="radio" name="genero" value="masculino" required> Masculino</label>
+          <label><input type="radio" name="genero" value="femenino"> Femenino</label>
+          <label><input type="radio" name="genero" value="otro"> Otro</label>
+        </div>
+        <div class="error" id="error-genero"></div>
+      </div>
+
+      <!-- Preferencias de trabajo -->
+      <div id="trabajosMasculino" class="form-group hidden">
+        <label>Preferencia de trabajo (Masculino):</label>
+        <select id="prefMasculino">
+          <option>Albañil</option>
+          <option>Electricista</option>
+          <option>Carpintero</option>
+          <option>Piloto de avión</option>
+          <option>Soldador</option>
+          <option>Conductor</option>
+          <option>Mecánico</option>
+          <option>Guardia de seguridad</option>
+          <option>Bombero</option>
+          <option>Arquitecto</option>
+          <option>Programador</option>
+        </select>
+      </div>
+
+      <div id="trabajosFemenino" class="form-group hidden">
+        <label>Preferencia de trabajo (Femenino):</label>
+        <select id="prefFemenino">
+          <option>Secretaria</option>
+          <option>Recepcionista</option>
+          <option>Enfermera</option>
+          <option>Costurera</option>
+          <option>Vendedora</option>
+          <option>Azafata</option>
+          <option>Bibliotecaria</option>
+          <option>Niñera</option>
+          <option>Cajera</option>
+          <option>Atención al cliente</option>
+        </select>
+      </div>
+
+      <div id="trabajosOtro" class="form-group hidden">
+        <label>Indica tu preferencia de trabajo:</label>
+        <input type="text" id="prefOtro" placeholder="Escribe tu preferencia...">
+      </div>
+
+      <!-- Idiomas -->
+      <div class="form-group">
+        <label>Idioma(s) que hablas:</label>
+        <div class="checkbox-group" id="idiomas">
+          <label><input type="checkbox" value="Español"> Español</label>
+          <label><input type="checkbox" value="Inglés"> Inglés</label>
+          <label><input type="checkbox" value="Francés"> Francés</label>
+          <label><input type="checkbox" value="Alemán"> Alemán</label>
+          <label><input type="checkbox" value="Italiano"> Italiano</label>
+          <label><input type="checkbox" value="Portugués"> Portugués</label>
+          <label><input type="checkbox" value="Chino"> Mandarin</label>
+          <label><input type="checkbox" value="Japonés"> Japonés</label>
+          <label><input type="checkbox" value="Ruso"> Ruso</label>
+          <label><input type="checkbox" value="Árabe"> Coreano</label>
+        </div>
+        <div class="error" id="error-idioma"></div>
+      </div>
+
+      <!-- Costumbre cultural -->
+      <div class="form-group">
+        <label>Costumbre cultural que realizas al menos una vez a la semana:</label>
+        <textarea rows="2" id="costumbre" required></textarea>
+        <div class="error" id="error-costumbre"></div>
+      </div>
+
+      <!-- Nivel de estudio -->
+      <div class="form-group">
+        <label>Nivel de estudio:</label>
+        <select id="nivel" required>
+          <option value="">Selecciona...</option>
+          <option>Primaria</option>
+          <option>Secundaria</option>
+          <option>Bachillerato</option>
+          <option>Técnico</option>
+          <option>Universitario</option>
+          <option>Postgrado</option>
+        </select>
+        <div class="error" id="error-nivel"></div>
+      </div>
+
+    <!-- Último día de su último trabajo -->
+      <div class="form-group">
+        <label>¿Cuándo fue el último día en tu último trabajo?</label>
+        <input type="date" id="ultimoTrabajo" required>
+        <div class="error" id="error-ultimoTrabajo"></div>
+      </div>
+
+      <!-- Discapacidad -->
+      <div class="form-group">
+        <label>¿Tienes alguna discapacidad?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="discapacidad" value="si" required> Sí</label>
+          <label><input type="radio" name="discapacidad" value="no"> No</label>
+        </div>
+        <div class="error" id="error-discapacidad"></div>
+      </div>
+
+      <!-- Botón -->
+      <button type="submit">Enviar inscripción</button>
+    </form>
+  </div>
+
+  <script>
+    // --- Cargar países dinámicamente ---
+    const paises = [
+      "Seleccione","Afganistán","Alemania","Argentina","Australia","Bolivia","Brasil","Canadá","Chile","China","Colombia","Costa Rica",
+      "Cuba","Ecuador","Egipto","El Salvador","España","Estados Unidos","Francia","Guatemala","Honduras","India","Italia",
+      "Japón","México","Nicaragua","Panamá","Paraguay","Perú","Portugal","Reino Unido","República Dominicana","Rusia",
+      "Sudáfrica","Suecia","Suiza","Uruguay","Venezuela"
+    ];
+    const selectPais = document.getElementById("pais");
+    paises.forEach(p => {
+      const option = document.createElement("option");
+      option.textContent = p;
+      selectPais.appendChild(option);
+    });
+
+    // --- Mostrar preferencias según género ---
+    const generoRadios = document.querySelectorAll('input[name="genero"]');
+    const trabajosMasculino = document.getElementById('trabajosMasculino');
+    const trabajosFemenino = document.getElementById('trabajosFemenino');
+    const trabajosOtro = document.getElementById('trabajosOtro');
+
+    generoRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        trabajosMasculino.classList.add('hidden');
+        trabajosFemenino.classList.add('hidden');
+        trabajosOtro.classList.add('hidden');
+
+        if (radio.value === 'masculino') trabajosMasculino.classList.remove('hidden');
+        else if (radio.value === 'femenino') trabajosFemenino.classList.remove('hidden');
+        else if (radio.value === 'otro') trabajosOtro.classList.remove('hidden');
+      });
+    });
+
+    // --- Validación del formulario ---
+    document.getElementById("formulario").addEventListener("submit", function(e){
+      e.preventDefault();
+      let valido = true;
+
+      function error(id, mensaje){
+        document.getElementById("error-"+id).textContent = mensaje;
+        if(mensaje) valido = false;
+      }
+
+      error("nombre", document.getElementById("nombre").value.trim() === "" ? "Campo obligatorio" : "");
+      error("apellido", document.getElementById("apellido").value.trim() === "" ? "Campo obligatorio" : "");
+      const correo = document.getElementById("correo").value.trim();
+      error("correo", /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) ? "" : "Correo no válido");
+      error("pais", selectPais.value === "Seleccione" ? "Selecciona un país" : "");
+      error("genero", !document.querySelector('input[name="genero"]:checked') ? "Selecciona un género" : "");
+      
+      // Validación de idiomas (checkbox)
+      const idiomasSeleccionados = Array.from(document.querySelectorAll('#idiomas input[type="checkbox"]:checked'));
+      error("idioma", idiomasSeleccionados.length === 0 ? "Selecciona al menos un idioma" : "");
+
+      error("costumbre", document.getElementById("costumbre").value.trim() === "" ? "Campo obligatorio" : "");
+      error("nivel", document.getElementById("nivel").value === "" ? "Selecciona un nivel" : "");
+            error("ultimoTrabajo", document.getElementById("ultimoTrabajo").value === "" ? "Selecciona una fecha" : "");
+      error("discapacidad", !document.querySelector('input[name="discapacidad"]:checked') ? "Selecciona una opción" : "");
+
+      if(valido) {
+        alert("Formulario enviado correctamente ✅");
+        this.reset();
+        trabajosMasculino.classList.add('hidden');
+        trabajosFemenino.classList.add('hidden');
+        trabajosOtro.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
